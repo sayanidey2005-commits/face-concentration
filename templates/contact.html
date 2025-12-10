@@ -1,0 +1,670 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Contact Hero -->
+<section class="contact-hero">
+    <div class="container">
+        <div class="contact-hero-content">
+            <h1 class="reveal">Get In Touch</h1>
+            <p class="reveal">Have questions about NeuroFocus? We're here to help and would love to hear from you.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-layout">
+            <!-- Contact Form -->
+            <div class="contact-form-container">
+                <h2 class="reveal">Send us a Message</h2>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group reveal">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                        <i class="fas fa-user form-icon"></i>
+                    </div>
+                    
+                    <div class="form-group reveal">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                        <i class="fas fa-envelope form-icon"></i>
+                    </div>
+                    
+                    <div class="form-group reveal">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="enterprise">Enterprise Solutions</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="feedback">Feedback</option>
+                        </select>
+                        <i class="fas fa-tag form-icon"></i>
+                    </div>
+                    
+                    <div class="form-group reveal">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" required></textarea>
+                        <i class="fas fa-comment form-icon"></i>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large reveal">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div class="info-card reveal">
+                    <h3>Contact Information</h3>
+                    <p>We're here to help you unlock your full potential. Reach out to us through any of the following channels.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method reveal">
+                            <div class="method-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>Our Office</h4>
+                                <p>123 Innovation Drive<br>San Francisco, CA 94105</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method reveal">
+                            <div class="method-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>Phone</h4>
+                                <p>+1 (555) 123-4567<br>Mon-Fri, 9AM-6PM PST</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method reveal">
+                            <div class="method-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>Email</h4>
+                                <p>info@neurofocus.com<br>support@neurofocus.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method reveal">
+                            <div class="method-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>Response Time</h4>
+                                <p>Within 24 hours<br>Usually much faster</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Help -->
+                <div class="quick-help reveal">
+                    <h4>Quick Help</h4>
+                    <div class="help-links">
+                        <a href="#faq" class="help-link">
+                            <i class="fas fa-question-circle"></i>
+                            Frequently Asked Questions
+                        </a>
+                        <a href="#" class="help-link">
+                            <i class="fas fa-book"></i>
+                            Documentation & Guides
+                        </a>
+                        <a href="#" class="help-link">
+                            <i class="fas fa-video"></i>
+                            Video Tutorials
+                        </a>
+                        <a href="#" class="help-link">
+                            <i class="fas fa-comments"></i>
+                            Community Forum
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section" id="faq">
+    <div class="container">
+        <h2 class="section-title reveal">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+            <div class="faq-column">
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        <h4>How does the concentration detection work?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our system uses advanced computer vision and machine learning algorithms to analyze facial features in real-time. It tracks eye movement, blink rate, facial muscle activity, and head position to determine concentration levels with 99% accuracy.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        <h4>Is my privacy protected?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. All video processing happens locally on your device. No video data is stored or transmitted to our servers. We only collect anonymous analytics to improve our service, and you have full control over your data.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        <h4>What are the system requirements?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>NeuroFocus works on any modern computer with a webcam. We recommend:
+                        <br>• Windows 10+, macOS 10.14+, or Linux
+                        <br>• Modern web browser (Chrome, Firefox, Safari, Edge)
+                        <br>• Webcam with at least 720p resolution
+                        <br>• 4GB RAM minimum, 8GB recommended</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-column">
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        <h4>Can I use this for team productivity tracking?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We offer enterprise solutions for teams and organizations. Contact our sales team to learn about group analytics, team dashboards, and organizational insights features.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        <h4>How accurate is the concentration scoring?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our system achieves 99% accuracy in controlled environments and 95%+ in real-world scenarios. The accuracy depends on lighting conditions, camera quality, and user positioning. We continuously improve our algorithms through machine learning.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        <h4>Do you offer integrations with other tools?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Currently, we offer API access for developers and integrations with popular productivity tools. We're constantly expanding our integration ecosystem. Check our documentation for the latest available integrations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section">
+    <div class="container">
+        <h2 class="section-title reveal">Visit Our Office</h2>
+        <div class="map-container reveal">
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>Interactive Map</h3>
+                <p>123 Innovation Drive, San Francisco, CA 94105</p>
+                <div class="map-features">
+                    <div class="map-feature">
+                        <i class="fas fa-subway"></i>
+                        <span>2 min from Metro</span>
+                    </div>
+                    <div class="map-feature">
+                        <i class="fas fa-parking"></i>
+                        <span>Parking Available</span>
+                    </div>
+                    <div class="map-feature">
+                        <i class="fas fa-wheelchair"></i>
+                        <span>Accessible</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="contact-cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2 class="reveal">Still Have Questions?</h2>
+            <p class="reveal">Don't hesitate to reach out. Our team is ready to help you get the most out of NeuroFocus.</p>
+            <div class="cta-buttons reveal">
+                <a href="mailto:info@neurofocus.com" class="btn btn-primary btn-large">
+                    <i class="fas fa-envelope"></i>
+                    Email Us Directly
+                </a>
+                <a href="tel:+15551234567" class="btn btn-secondary btn-large">
+                    <i class="fas fa-phone"></i>
+                    Call Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // FAQ Accordion
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+            const faqItem = question.parentElement;
+            const answer = question.nextElementSibling;
+            const icon = question.querySelector('i');
+            
+            // Close other open items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== faqItem && item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    item.querySelector('.faq-answer').style.maxHeight = null;
+                    item.querySelector('.faq-question i').classList.remove('fa-chevron-up');
+                    item.querySelector('.faq-question i').classList.add('fa-chevron-down');
+                }
+            });
+            
+            // Toggle current item
+            faqItem.classList.toggle('active');
+            
+            if (faqItem.classList.contains('active')) {
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                answer.style.maxHeight = null;
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        });
+    });
+    
+    // Contact Form Handling
+    const contactForm = document.getElementById('contactForm');
+    
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData);
+        
+        // Simulate form submission
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        submitBtn.disabled = true;
+        
+        // Simulate API call
+        setTimeout(() => {
+            if (window.neuroFocusApp) {
+                window.neuroFocusApp.showNotification('Message sent successfully! We\'ll get back to you soon.', 'success');
+            }
+            
+            contactForm.reset();
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }, 2000);
+    });
+    
+    // Form input animations
+    const formInputs = document.querySelectorAll('.form-group input, .form-group textarea, .form-group select');
+    
+    formInputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.parentElement.classList.remove('focused');
+            }
+        });
+        
+        // Check initial values
+        if (input.value) {
+            input.parentElement.classList.add('focused');
+        }
+    });
+});
+</script>
+
+<style>
+/* Additional styles for contact page */
+.contact-hero {
+    background: var(--gradient);
+    color: white;
+    padding: 140px 0 80px;
+    text-align: center;
+}
+
+.contact-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    padding: 4rem 0;
+}
+
+.contact-form-container {
+    background: white;
+    padding: 3rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    position: absolute;
+    top: -10px;
+    left: 15px;
+    background: white;
+    padding: 0 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 1rem 1rem 1rem 3rem;
+    border: 2px solid var(--border-color);
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-group select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.form-group.focused .form-icon,
+.form-group:focus-within .form-icon {
+    color: var(--primary-color);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.info-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.contact-method {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.method-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.method-info h4 {
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.method-info p {
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.quick-help {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.help-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.help-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--bg-secondary);
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.help-link:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateX(5px);
+}
+
+.help-link i {
+    width: 20px;
+    text-align: center;
+}
+
+/* FAQ Styles */
+.faq-section {
+    background: var(--bg-secondary);
+    padding: 4rem 0;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.faq-item {
+    background: white;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.faq-question:hover {
+    background: var(--bg-secondary);
+}
+
+.faq-question h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.faq-question i {
+    color: var(--text-secondary);
+    transition: transform 0.3s ease;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: var(--bg-secondary);
+}
+
+.faq-answer p {
+    padding: 0 1.5rem 1.5rem;
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Map Section */
+.map-section {
+    padding: 4rem 0;
+}
+
+.map-container {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-top: 2rem;
+}
+
+.map-placeholder {
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+}
+
+.map-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.map-placeholder h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.map-features {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.map-feature {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Contact CTA */
+.contact-cta {
+    background: var(--gradient);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.contact-cta h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.contact-cta p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .map-features {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .contact-hero h1 {
+        font-size: 2.5rem;
+    }
+}
+</style>
+{% endblock %}

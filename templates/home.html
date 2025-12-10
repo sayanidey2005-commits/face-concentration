@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-background" id="threejs-background"></div>
+    <div class="container hero-container">
+        <div class="hero-content">
+            <h1 class="hero-title reveal">
+                <span class="gradient-text">Track Focus</span>
+                <br>Enhance Productivity
+            </h1>
+            <p class="hero-description reveal">
+                Advanced AI-powered face concentration tracking system that monitors your focus levels in real-time using computer vision and machine learning.
+            </p>
+            <div class="hero-buttons reveal">
+                <a href="{{ url_for('detection') }}" class="btn btn-primary">
+                    <i class="fas fa-play"></i>
+                    Start Tracking
+                </a>
+                <a href="{{ url_for('about') }}" class="btn btn-secondary">
+                    <i class="fas fa-info-circle"></i>
+                    Learn More
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-cards">
+                <div class="card analytics-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Real-time Analysis</h3>
+                    <p>Instant concentration metrics</p>
+                </div>
+                <div class="card ai-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Powered</h3>
+                    <p>Advanced machine learning</p>
+                </div>
+                <div class="card focus-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Focus Tracking</h3>
+                    <p>Monitor productivity patterns</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <h2 class="section-title reveal">Advanced Features</h2>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3>Real-time Detection</h3>
+                <p>Live face tracking with immediate concentration analysis using advanced computer vision algorithms.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Analytics Dashboard</h3>
+                <p>Comprehensive insights into your focus patterns with detailed metrics and trends.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3>Smart Alerts</h3>
+                <p>Get notified when your concentration drops below optimal levels.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>Data Export</h3>
+                <p>Export your focus data for further analysis and reporting.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Stack -->
+<section class="technology">
+    <div class="container">
+        <h2 class="section-title reveal">Powered by Cutting-Edge Technology</h2>
+        <div class="tech-grid">
+            <div class="tech-item reveal">
+                <i class="fab fa-python"></i>
+                <span>Python</span>
+            </div>
+            <div class="tech-item reveal">
+                <i class="fas fa-cube"></i>
+                <span>TensorFlow</span>
+            </div>
+            <div class="tech-item reveal">
+                <i class="fas fa-project-diagram"></i>
+                <span>MediaPipe</span>
+            </div>
+            <div class="tech-item reveal">
+                <i class="fas fa-eye"></i>
+                <span>OpenCV</span>
+            </div>
+            <div class="tech-item reveal">
+                <i class="fab fa-js"></i>
+                <span>JavaScript</span>
+            </div>
+            <div class="tech-item reveal">
+                <i class="fab fa-flask"></i>
+                <span>Flask</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item reveal">
+                <div class="stat-number" data-target="99">0</div>
+                <div class="stat-label">Accuracy Rate</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number" data-target="50">0</div>
+                <div class="stat-label">ms Response Time</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number" data-target="1000">0</div>
+                <div class="stat-label">+ Users</div>
+            </div>
+            <div class="stat-item reveal">
+                <div class="stat-number" data-target="24">0</div>
+                <div class="stat-label">/7 Monitoring</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+    <div class="container">
+        <h2 class="reveal">Ready to Boost Your Focus?</h2>
+        <p class="reveal">Start tracking your concentration levels today and unlock your full productivity potential.</p>
+        <a href="{{ url_for('detection') }}" class="btn btn-primary btn-large reveal">
+            <i class="fas fa-rocket"></i>
+            Get Started Now
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/threejs-background.js') }}"></script>
+{% endblock %}

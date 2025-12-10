@@ -1,0 +1,411 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="detection-hero">
+    <div class="container">
+        <h1>Concentration Detection</h1>
+        <p>Real-time face concentration analysis using your webcam</p>
+    </div>
+</section>
+
+<section class="detection-section">
+    <div class="container">
+        <!-- Camera Permission Alert -->
+        <div class="permission-alert" id="permissionAlert" style="display: none;">
+            <div class="alert-content">
+                <i class="fas fa-camera"></i>
+                <div>
+                    <h3>Camera Access Required</h3>
+                    <p>Please allow camera access to use the concentration tracker. We need camera permission to analyze your facial features in real-time.</p>
+                </div>
+                <button class="btn btn-primary" onclick="requestCameraPermission()">Allow Camera</button>
+            </div>
+        </div>
+
+        <!-- Camera Error Alert -->
+        <div class="error-alert" id="errorAlert" style="display: none;">
+            <div class="alert-content">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <h3>Camera Error</h3>
+                    <p id="errorMessage">Unable to access camera. Please check if another application is using your camera.</p>
+                </div>
+                <button class="btn btn-secondary" onclick="retryCamera()">Retry</button>
+            </div>
+        </div>
+
+        <div class="detection-layout">
+            <!-- Video Feed -->
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <img src="{{ url_for('video_feed') }}" id="video-feed" alt="Live Video Feed" crossorigin="anonymous">
+                    <div class="video-overlay">
+                        <div class="concentration-meter">
+                            <div class="meter-label">Concentration Level</div>
+                            <div class="meter-container">
+                                <div class="meter-fill" id="concentration-fill"></div>
+                                <div class="meter-text" id="concentration-text">0%</div>
+                            </div>
+                        </div>
+                        <div class="face-status" id="faceStatus">
+                            <i class="fas fa-user"></i>
+                            <span>Waiting for face detection...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-controls">
+                    <button id="start-camera" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start Camera
+                    </button>
+                    <button id="stop-camera" class="btn btn-secondary" disabled>
+                        <i class="fas fa-stop"></i> Stop Camera
+                    </button>
+                    <button id="fullscreen" class="btn btn-outline">
+                        <i class="fas fa-expand"></i> Fullscreen
+                    </button>
+                    <button id="reset-session" class="btn btn-outline">
+                        <i class="fas fa-redo"></i> Reset Session
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analytics Panel -->
+            <div class="analytics-panel">
+                <div class="panel-header">
+                    <h3>Live Analytics</h3>
+                    <div class="status-indicator">
+                        <div class="status-dot" id="status-dot"></div>
+                        <span id="status-text">Ready</span>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="metric-info">
+                            <div class="metric-value" id="focus-score">0%</div>
+                            <div class="metric-label">Focus Score</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="metric-info">
+                            <div class="metric-value" id="eye-ar">0.00</div>
+                            <div class="metric-label">Eye Aspect Ratio</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-mouth"></i>
+                        </div>
+                        <div class="metric-info">
+                            <div class="metric-value" id="mouth-ar">0.00</div>
+                            <div class="metric-label">Mouth Aspect Ratio</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="metric-info">
+                            <div class="metric-value" id="session-time">00:00</div>
+                            <div class="metric-label">Session Time</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focus History Chart -->
+                <div class="chart-container">
+                    <h4>Focus History</h4>
+                    <div class="chart-wrapper">
+                        <canvas id="focus-chart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Session Summary -->
+                <div class="session-summary">
+                    <h4>Session Summary</h4>
+                    <div class="summary-stats">
+                        <div class="summary-item">
+                            <span>Peak Focus</span>
+                            <span id="peak-focus">0%</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Average Focus</span>
+                            <span id="avg-focus">0%</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Distractions</span>
+                            <span id="distraction-count">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Session Duration</span>
+                            <span id="total-time">00:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Instructions Section -->
+<section class="instructions">
+    <div class="container">
+        <h2>How to Use</h2>
+        <div class="instructions-grid">
+            <div class="instruction-step">
+                <div class="step-number">1</div>
+                <h3>Allow Camera Access</h3>
+                <p>Click "Start Camera" and allow camera permissions when prompted by your browser.</p>
+            </div>
+            <div class="instruction-step">
+                <div class="step-number">2</div>
+                <h3>Position Yourself</h3>
+                <p>Sit facing your webcam with good lighting. Ensure your face is clearly visible.</p>
+            </div>
+            <div class="instruction-step">
+                <div class="step-number">3</div>
+                <h3>Start Tracking</h3>
+                <p>The system will automatically detect your face and start tracking concentration.</p>
+            </div>
+            <div class="instruction-step">
+                <div class="step-number">4</div>
+                <h3>Monitor Metrics</h3>
+                <p>Watch the real-time analytics and focus on maintaining high concentration.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Troubleshooting Section -->
+<section class="troubleshooting">
+    <div class="container">
+        <h2>Troubleshooting</h2>
+        <div class="troubleshooting-grid">
+            <div class="trouble-item">
+                <i class="fas fa-camera-slash"></i>
+                <h3>Camera Not Working?</h3>
+                <ul>
+                    <li>Check if another app is using your camera</li>
+                    <li>Ensure camera permissions are granted</li>
+                    <li>Try refreshing the page</li>
+                </ul>
+            </div>
+            <div class="trouble-item">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Poor Detection?</h3>
+                <ul>
+                    <li>Ensure good lighting on your face</li>
+                    <li>Remove glasses if causing reflections</li>
+                    <li>Sit at arm's length from camera</li>
+                </ul>
+            </div>
+            <div class="trouble-item">
+                <i class="fas fa-wifi"></i>
+                <h3>Performance Issues?</h3>
+                <ul>
+                    <li>Close other browser tabs</li>
+                    <li>Use a modern browser (Chrome/Firefox)</li>
+                    <li>Restart your browser</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/detection.js') }}"></script>
+<script>
+// Camera permission handling
+async function requestCameraPermission() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        document.getElementById('permissionAlert').style.display = 'none';
+        document.getElementById('errorAlert').style.display = 'none';
+        
+        // Stop all tracks
+        stream.getTracks().forEach(track => track.stop());
+        
+        // Start the tracking
+        if (window.concentrationTracker) {
+            window.concentrationTracker.startTracking();
+        }
+    } catch (error) {
+        console.error('Camera permission denied:', error);
+        showCameraError('Camera permission was denied. Please allow camera access in your browser settings.');
+    }
+}
+
+function retryCamera() {
+    document.getElementById('errorAlert').style.display = 'none';
+    requestCameraPermission();
+}
+
+function showCameraError(message) {
+    document.getElementById('errorMessage').textContent = message;
+    document.getElementById('errorAlert').style.display = 'block';
+}
+
+// Check camera permissions on page load
+document.addEventListener('DOMContentLoaded', function() {
+    navigator.mediaDevices.enumerateDevices()
+        .then(devices => {
+            const videoDevices = devices.filter(device => device.kind === 'videoinput');
+            if (videoDevices.length === 0) {
+                showCameraError('No camera found on your device.');
+            } else {
+                // Show permission alert if no camera access
+                navigator.mediaDevices.getUserMedia({ video: true })
+                    .then(stream => {
+                        stream.getTracks().forEach(track => track.stop());
+                    })
+                    .catch(error => {
+                        document.getElementById('permissionAlert').style.display = 'block';
+                    });
+            }
+        })
+        .catch(error => {
+            console.error('Error enumerating devices:', error);
+        });
+});
+</script>
+
+<style>
+/* Alert Styles */
+.permission-alert, .error-alert {
+    background: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--accent-color);
+}
+
+.error-alert {
+    border-left-color: #ef4444;
+}
+
+.alert-content {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.alert-content i {
+    font-size: 2rem;
+    color: var(--accent-color);
+}
+
+.error-alert .alert-content i {
+    color: #ef4444;
+}
+
+.alert-content h3 {
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.alert-content p {
+    color: var(--text-secondary);
+    margin-bottom: 0;
+}
+
+/* Face Status */
+.face-status {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Instructions Section */
+.instructions {
+    padding: 4rem 0;
+    background: var(--bg-secondary);
+}
+
+.instructions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.instruction-step {
+    text-align: center;
+    padding: 2rem;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto 1.5rem;
+}
+
+/* Troubleshooting Section */
+.troubleshooting {
+    padding: 4rem 0;
+}
+
+.troubleshooting-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.trouble-item {
+    padding: 2rem;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.trouble-item i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.trouble-item ul {
+    text-align: left;
+    margin-top: 1rem;
+    color: var(--text-secondary);
+}
+
+.trouble-item li {
+    margin-bottom: 0.5rem;
+}
+
+/* Chart Wrapper */
+.chart-wrapper {
+    height: 200px;
+    margin-top: 1rem;
+}
+</style>
+{% endblock %}
